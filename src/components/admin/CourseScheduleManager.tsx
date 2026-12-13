@@ -30,6 +30,7 @@ export function CourseScheduleManager({
   const [pjUserId, setPjUserId] = useState("");
   const [pjName, setPjName] = useState("");
   const [driveUrl, setDriveUrl] = useState("");
+  const [lecturerContact, setLecturerContact] = useState("");
 
   const [schCourseId, setSchCourseId] = useState(courses[0]?.id ?? "");
   const [dayOfWeek, setDayOfWeek] = useState(1);
@@ -67,6 +68,7 @@ export function CourseScheduleManager({
       name: courseName,
       credits,
       lecturer_name: lecturer || null,
+      lecturer_contact: lecturerContact || null,
       pj_user_id: pjUserId || null,
       pj_name: pjName || matchedProfile?.name || null,
       drive_url: driveUrl || null,
@@ -75,6 +77,7 @@ export function CourseScheduleManager({
     setCode("");
     setCourseName("");
     setLecturer("");
+    setLecturerContact("");
     setPjUserId("");
     setPjName("");
     setDriveUrl("");
@@ -84,6 +87,15 @@ export function CourseScheduleManager({
   const handleDeleteCourse = async (id: string) => {
     const supabase = createClient();
     await supabase.from("courses").delete().eq("id", id);
+    router.refresh();
+  };
+
+  const handleSaveContact = async (id: string, value: string) => {
+    const supabase = createClient();
+    await supabase
+      .from("courses")
+      .update({ lecturer_contact: value.trim() || null })
+      .eq("id", id);
     router.refresh();
   };
 
@@ -196,6 +208,13 @@ export function CourseScheduleManager({
             placeholder="Nama Dosen"
             className="rounded-xl border border-line bg-canvas px-3 py-2 text-sm sm:col-span-2"
           />
+          <input
+            type="text"
+            value={lecturerContact}
+            onChange={(e) => setLecturerContact(e.target.value)}
+            placeholder="Kontak dosen (email atau WA)"
+            className="rounded-xl border border-line bg-canvas px-3 py-2 text-sm sm:col-span-2"
+          />
           <select
             value={pjUserId}
             onChange={(e) => setPjUserId(e.target.value)}
@@ -247,6 +266,14 @@ export function CourseScheduleManager({
                 <p className="text-xs text-ink-muted">
                   Dosen: {c.lecturer_name ?? "-"} • PJ: {c.pj_name ?? "-"}
                 </p>
+                <input
+                  type="text"
+                  defaultValue={c.lecturer_contact ?? ""}
+                  onBlur={(e) => handleSaveContact(c.id, e.target.value)}
+                  placeholder="Kontak dosen (email atau WA)"
+                  aria-label={`Kontak dosen ${c.name}`}
+                  className="mt-1.5 w-full max-w-72 rounded-lg border border-line bg-canvas px-2.5 py-1.5 text-xs"
+                />
               </div>
               <button
                 type="button"

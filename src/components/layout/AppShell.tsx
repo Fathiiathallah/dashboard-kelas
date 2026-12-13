@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import {
   CalendarDays,
   CheckSquare,
+  Contact,
   FolderOpen,
   GraduationCap,
   LayoutDashboard,
@@ -24,8 +25,9 @@ const PRIMARY_NAV = [
 ];
 
 const RESOURCE_NAV = [
-  { href: "/kelompok", label: "Pembagian Kelompok", icon: Users },
-  { href: "/materi", label: "Bank Materi & Link", icon: FolderOpen },
+  { href: "/kelompok", label: "Pembagian kelompok", icon: Users },
+  { href: "/materi", label: "Bank materi & link", icon: FolderOpen },
+  { href: "/kontak", label: "Kontak dosen", icon: Contact },
 ];
 
 const MOBILE_NAV = [
@@ -34,6 +36,7 @@ const MOBILE_NAV = [
   { href: "/tugas", label: "Tugas", icon: CheckSquare },
   { href: "/kelompok", label: "Kelompok", icon: Users },
   { href: "/materi", label: "Materi", icon: FolderOpen },
+  { href: "/kontak", label: "Kontak", icon: Contact },
 ];
 
 const PAGE_TITLES: Record<string, { title: string; subtitle: string }> = {
@@ -56,6 +59,10 @@ const PAGE_TITLES: Record<string, { title: string; subtitle: string }> = {
   "/materi": {
     title: "Bank materi & tautan",
     subtitle: "Folder Drive materi, LMS, dan tautan penting kelas.",
+  },
+  "/kontak": {
+    title: "Kontak dosen",
+    subtitle: "Email dan nomor dosen untuk tiap mata kuliah.",
   },
 };
 
@@ -291,7 +298,7 @@ export function AppShell({
 
       {/* Mobile Bottom Nav */}
       <nav className="fixed bottom-0 inset-x-0 z-30 border-t border-line bg-surface md:hidden">
-        <div className="grid grid-cols-5">
+        <div className="grid grid-cols-6">
           {MOBILE_NAV.map((item) => {
             const Icon = item.icon;
             const active =
