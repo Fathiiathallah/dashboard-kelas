@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+/*
+ * ==========================================================
+ * TOKEN TEMA DASHBOARD KELAS
+ * Satu aksen (indigo) + neutral. Warna status hanya tiga:
+ * brand, amber, rose. Ubah nilai di sini, bukan hex di komponen.
+ * ==========================================================
+ */
+:root {
+  --bg-canvas: #f4f5f7;
+  --bg-surface: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-muted: #f1f2f5;
+  --text-main: #14181f;
+  --text-muted: #58606d;
+  --border-subtle: #e3e6ea;
+
+  --brand-primary: #4338ca;
+  --brand-primary-hover: #3730a3;
+  --brand-primary-soft: #eef0fb;
+  --brand-primary-text: #3a35a8;
+}
+
+.dark {
+  --bg-canvas: #0a0d12;
+  --bg-surface: #10151d;
+  --bg-elevated: #161d27;
+  --bg-muted: #1a2130;
+  --text-main: #eef1f6;
+  --text-muted: #9aa6b6;
+  --border-subtle: #222b38;
+
+  --brand-primary: #5b56d6;
+  --brand-primary-hover: #6f6ae0;
+  --brand-primary-soft: rgba(91, 86, 214, 0.16);
+  --brand-primary-text: #b4b0f5;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-plus-jakarta), "Plus Jakarta Sans", ui-sans-serif,
+    system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace,
+    SFMono-Regular, monospace;
+
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-muted-bg: var(--bg-muted);
+  --color-ink: var(--text-main);
+  --color-ink-muted: var(--text-muted);
+  --color-line: var(--border-subtle);
+
+  --color-brand: var(--brand-primary);
+  --color-brand-hover: var(--brand-primary-hover);
+  --color-brand-soft: var(--brand-primary-soft);
+  --color-brand-ink: var(--brand-primary-text);
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Permukaan browser ikut bertema: seleksi, caret, scrollbar. */
+::selection {
+  background: var(--brand-primary);
+  color: #ffffff;
+}
+
+html {
+  caret-color: var(--brand-primary);
+  accent-color: var(--brand-primary);
+  scrollbar-color: var(--border-subtle) transparent;
+}
+
+.dark {
+  scrollbar-color: #3a4453 transparent;
+}
+
+* {
+  scrollbar-width: thin;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+/* Satu cincin fokus untuk seluruh aplikasi, pengganti outline bawaan. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+:where(a[href], button:not(:disabled), summary, label[for], select) {
+  cursor: pointer;
+}
+
+:where(button:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+}
+
+/* Hormati preferensi gerak minimal. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
