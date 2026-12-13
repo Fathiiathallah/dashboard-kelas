@@ -63,5 +63,21 @@ export async function updateSession(request: NextRequest) {
     return NextResponse.redirect(adminUrl);
   }
 
-  return supabaseResponse;
+  // Teruskan identitas user ke Server Component lewat header internal, supaya
+  // layout + page tidak perlu memanggil auth.getUser() lagi (~0,6 s per request).
+  // Header dari client dihapus dulu agar tidak bisa dipalsukan.
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.delete("x-user-id");
+  requestHeaders.delete("x-user-email");
+  if (user) {
+    requestHeaders.set("x-user-id", user.id);
+    requestHeaders.set("x-user-email", user.email ?? "");
+  }
+
+  const forwarded = NextResponse.next({ request: { headers: requestHeaders } });
+  supabaseResponse.cookies.getAll().forEach((cookie) => {
+    forwarded.cookies.set(cookie);
+  });
+
+  return forwarded;
 }
