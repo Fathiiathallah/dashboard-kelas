@@ -2,6 +2,8 @@
 
 Portal informasi kelas kuliah berbasis **Next.js (App Router)**, **Tailwind CSS v4**, dan **Supabase**.
 
+**Live:** https://dashboard-kelas-eight.vercel.app
+
 ## Fitur Utama
 - **Beranda (`/`)**: Pengumuman disematkan, jadwal kuliah hari ini (dengan status *Normal / Online / Pindah Ruang / Kosong* otomatis per tanggal), tugas terdekat, dan akses cepat.
 - **Jadwal (`/jadwal`)**: Jadwal mingguan Senin–Sabtu, filter semester, dan detail dosen/PJ/materi per mata kuliah.
