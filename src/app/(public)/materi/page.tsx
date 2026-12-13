@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   ArrowUpRight,
   FolderOpen,
@@ -28,12 +29,20 @@ export default async function MateriPage() {
       {/* Link Umum Kelas */}
       {links.length > 0 && (
         <section aria-labelledby="judul-tautan">
-          <h2
-            id="judul-tautan"
-            className="text-[15px] font-semibold tracking-tight"
-          >
-            Tautan portal dan komunikasi
-          </h2>
+          <div className="flex items-baseline justify-between gap-3">
+            <h2
+              id="judul-tautan"
+              className="text-[15px] font-semibold tracking-tight"
+            >
+              Tautan portal dan komunikasi
+            </h2>
+            <Link
+              href="/kontak"
+              className="shrink-0 py-1 text-xs font-medium text-brand-ink hover:underline"
+            >
+              Kontak dosen
+            </Link>
+          </div>
           <ul className="mt-2 space-y-0.5">
             {links.map((link) => {
               const Icon = getLinkIcon(link.category);

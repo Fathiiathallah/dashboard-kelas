@@ -36,7 +36,6 @@ const MOBILE_NAV = [
   { href: "/tugas", label: "Tugas", icon: CheckSquare },
   { href: "/kelompok", label: "Kelompok", icon: Users },
   { href: "/materi", label: "Materi", icon: FolderOpen },
-  { href: "/kontak", label: "Kontak", icon: Contact },
 ];
 
 const PAGE_TITLES: Record<string, { title: string; subtitle: string }> = {
@@ -298,7 +297,7 @@ export function AppShell({
 
       {/* Mobile Bottom Nav */}
       <nav className="fixed bottom-0 inset-x-0 z-30 border-t border-line bg-surface md:hidden">
-        <div className="grid grid-cols-6">
+        <div className="grid grid-cols-5">
           {MOBILE_NAV.map((item) => {
             const Icon = item.icon;
             const active =

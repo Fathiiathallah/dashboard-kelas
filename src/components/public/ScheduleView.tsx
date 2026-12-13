@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   BookOpen,
@@ -353,6 +354,12 @@ export function ScheduleView({
           <p className="mt-0.5 text-xs text-ink-muted">
             Pilih matkul untuk melihat dosen, PJ, dan tautan materi.
           </p>
+          <Link
+            href="/kontak"
+            className="mt-1 inline-block py-0.5 text-xs font-medium text-brand-ink hover:underline"
+          >
+            Lihat semua kontak dosen
+          </Link>
         </div>
 
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
