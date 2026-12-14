@@ -2,17 +2,20 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Pin, Plus, Trash2 } from "lucide-react";
+import { Check, MessageCircle, Pin, Plus, Trash2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { announcementMessage, waShareUrl } from "@/lib/share";
 import type { Announcement, AnnouncementPriority } from "@/types/database";
 
 export function AnnouncementManager({
   announcements,
   semesterId,
+  semesterName,
   userId,
 }: {
   announcements: Announcement[];
   semesterId: string;
+  semesterName?: string | null;
   userId: string;
 }) {
   const router = useRouter();
@@ -21,6 +24,7 @@ export function AnnouncementManager({
   const [priority, setPriority] = useState<AnnouncementPriority>("normal");
   const [isPinned, setIsPinned] = useState(true);
   const [loading, setLoading] = useState(false);
+  const [lastCreated, setLastCreated] = useState<Announcement | null>(null);
 
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -28,19 +32,33 @@ export function AnnouncementManager({
 
     setLoading(true);
     const supabase = createClient();
-    await supabase.from("announcements").insert({
-      semester_id: semesterId,
-      title,
-      content,
-      priority,
-      is_pinned: isPinned,
-      created_by: userId,
-    });
+    const { data } = await supabase
+      .from("announcements")
+      .insert({
+        semester_id: semesterId,
+        title,
+        content,
+        priority,
+        is_pinned: isPinned,
+        created_by: userId,
+      })
+      .select()
+      .single();
     setLoading(false);
     setTitle("");
     setContent("");
+    if (data) setLastCreated(data as Announcement);
     router.refresh();
   };
+
+  const shareUrl = (ann: Announcement) =>
+    waShareUrl(
+      announcementMessage(ann, {
+        siteUrl:
+          typeof window === "undefined" ? "" : window.location.origin,
+        semesterName,
+      })
+    );
 
   const handleDelete = async (id: string) => {
     const supabase = createClient();
@@ -140,6 +158,39 @@ export function AnnouncementManager({
         </button>
       </form>
 
+      {lastCreated && (
+        <div className="rounded-xl bg-brand-soft p-4">
+          <p className="flex items-center gap-1.5 text-xs font-semibold text-brand-ink">
+            <Check className="h-3.5 w-3.5" aria-hidden="true" />
+            Tersimpan dan sudah tampil di beranda
+          </p>
+          <p className="mt-1 text-sm font-medium">{lastCreated.title}</p>
+          <p className="mt-1 text-xs text-ink-muted">
+            WhatsApp tidak mengizinkan bot mengirim ke grup. Tombol di bawah
+            membuka WhatsApp dengan pesan yang sudah jadi: pilih grup kelas,
+            lalu tekan kirim.
+          </p>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <a
+              href={shareUrl(lastCreated)}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-brand px-3.5 text-xs font-semibold text-white hover:bg-brand-hover"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              Bagikan ke grup WhatsApp
+            </a>
+            <button
+              type="button"
+              onClick={() => setLastCreated(null)}
+              className="inline-flex min-h-10 items-center rounded-lg px-3 text-xs font-medium text-ink-muted hover:bg-surface"
+            >
+              Lewati
+            </button>
+          </div>
+        </div>
+      )}
+
       <div className="space-y-3">
         {announcements.map((ann) => (
           <div
@@ -158,6 +209,16 @@ export function AnnouncementManager({
               <p className="text-xs text-ink-muted mt-1">{ann.content}</p>
             </div>
             <div className="flex items-center gap-1 shrink-0">
+              <a
+                href={shareUrl(ann)}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Bagikan "${ann.title}" ke grup WhatsApp`}
+                title="Bagikan ke grup WhatsApp"
+                className="rounded-lg p-2 text-ink-muted hover:bg-muted-bg"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              </a>
               <button
                 type="button"
                 onClick={() => handleTogglePin(ann)}

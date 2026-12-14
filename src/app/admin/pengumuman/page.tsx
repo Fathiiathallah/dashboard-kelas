@@ -9,6 +9,7 @@ export default async function AdminPengumumanPage() {
     <AnnouncementManager
       announcements={data.announcements}
       semesterId={data.activeSemester?.id ?? ""}
+      semesterName={data.activeSemester?.name ?? null}
       userId={ctx.user?.id ?? ""}
     />
   );
